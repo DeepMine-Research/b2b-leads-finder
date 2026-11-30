@@ -1,0 +1,52 @@
+{
+  "actor": "deepmine/b2b-leads-finder",
+  "verifiedOnUtc": "2026-11-30",
+  "defaultBuild": "0.3.4",
+  "inputFields": [
+    "companyDomains",
+    "requireEmail",
+    "maxItems"
+  ],
+  "outputFields": {
+    "companyName": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "industry": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceUrl": {
+      "type": "string"
+    }
+  },
+  "pricingEffectiveSince": "2026-11-30T00:39:35.845Z",
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Result",
+      "description": "One unique company saved to the dataset. Runs with no results are free.",
+      "usdPerEvent": {
+        "FREE": "0.00079",
+        "BRONZE": "0.00069",
+        "SILVER": "0.00059",
+        "GOLD": "0.00049",
+        "PLATINUM": "0.00049",
+        "DIAMOND": "0.00049"
+      }
+    }
+  ]
+}

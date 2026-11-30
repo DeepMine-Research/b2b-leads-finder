@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "b2b-leads-finder": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server@0.23.0",
+        "--tools",
+        "deepmine/b2b-leads-finder",
+        "--no-telemetry-enabled"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}

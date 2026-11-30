@@ -1,0 +1,16 @@
+{
+  "repo": "b2b-leads-finder",
+  "actor": "deepmine/b2b-leads-finder",
+  "homepage": "https://apify.com/deepmine/b2b-leads-finder",
+  "description": "B2B Leads Finder via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "topics": [
+    "b2b-leads-finder",
+    "lead-generation",
+    "company-enrichment",
+    "b2b-data",
+    "apify-actor",
+    "web-scraping",
+    "mcp-server",
+    "n8n-workflow"
+  ]
+}
