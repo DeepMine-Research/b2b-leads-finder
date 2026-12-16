@@ -1,0 +1,8 @@
+{
+  "companyDomains": [
+    "buffer.com",
+    "ghost.org"
+  ],
+  "requireEmail": false,
+  "maxItems": 2
+}
