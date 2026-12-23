@@ -1,10 +1,31 @@
 # B2B Leads Finder
 
-Look up company records by domain for lead research and CRM enrichment. These examples call the hosted [Apify Actor](https://apify.com/deepmine/b2b-leads-finder) and return its default dataset as JSON.
+## Why teams choose Preternix B2B Leads Finder
+
+**From $0.49/1K companies, all-in, $0 start, no login.** One price per company, contacts included. Call it by its Actor ID:
+
+```python
+run = client.actor("deepmine/b2b-leads-finder").call(run_input=run_input)
+```
 
 <!-- price-sync: actor=deepmine/b2b-leads-finder -->
-> **All-in price, checked December 15, 2026:** [B2B Leads Finder](https://apify.com/deepmine/b2b-leads-finder) costs $0.79 on Free and $0.49 on Business per 1,000 companies, each unique company charged once, with no start fee.
->
+| Price per 1,000 companies | Free | Starter | Scale | Business | Start fee |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Preternix B2B Leads Finder** | **$0.79** | **$0.69** | **$0.59** | **$0.49** | **$0** |
+
+| | Preternix B2B Leads Finder |
+| --- | --- |
+| You are charged for | Each unique company saved, once |
+| Free of charge | Runs with no results |
+| What you send | `companyDomains`, or `keywords` and `location` |
+| What you get | Website, business emails, phone, social links, and a contact name and title, each when published |
+
+USD, Apify Store list prices checked December 22, 2026. You need an Apify account and token to run it.
+
+**Ready to import:** the [n8n workflow](n8n/workflow.json) and [MCP config](mcp/config.json) in this repo. More n8n, Make and MCP files are in [our templates](https://github.com/Preternix/apify-n8n-templates) and on [preternix.com](https://preternix.com/templates/).
+
+Look up company records by domain for lead research and CRM enrichment. These examples call the hosted [Apify Actor](https://apify.com/deepmine/b2b-leads-finder) and return its default dataset as JSON.
+
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -162,9 +183,9 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked on 2026-12-15 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/b2b-leads-finder/pricing) before running at scale.
+USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/b2b-leads-finder/pricing) before running at scale.
 
-| Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
+| Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Result | $0.79 | $0.69 | $0.59 | $0.49 | $0.49 | $0.49 | One unique company saved to the dataset. Runs with no results are free. |
 
