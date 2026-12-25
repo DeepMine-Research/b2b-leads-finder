@@ -20,7 +20,7 @@ run = client.actor("deepmine/b2b-leads-finder").call(run_input=run_input)
 | What you send | `companyDomains`, or `keywords` and `location` |
 | What you get | Website, business emails, phone, social links, and a contact name and title, each when published |
 
-USD, Apify Store list prices checked December 22, 2026. You need an Apify account and token to run it.
+USD, Apify Store list prices checked December 24, 2026. You need an Apify account and token to run it.
 
 **Ready to import:** the [n8n workflow](n8n/workflow.json) and [MCP config](mcp/config.json) in this repo. More n8n, Make and MCP files are in [our templates](https://github.com/Preternix/apify-n8n-templates) and on [preternix.com](https://preternix.com/templates/).
 
@@ -57,7 +57,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -84,7 +84,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/QHzx6PN2mWFle8VI0/run-sync-get-d
   -d '{"companyDomains":["buffer.com","ghost.org"],"requireEmail":false,"maxItems":2}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/QHzx6PN2mWFle8VI0/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"companyDomains\":[\"buffer.com\",\"ghost.org\"],\"requireEmail\":false,\"maxItems\":2}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "1544c464-0171-55fc-bef1-de4b784d543e",
+      "name": "B2B Leads Finder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/QHzx6PN2mWFle8VI0/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"companyDomains":["buffer.com","ghost.org"],"requireEmail":false,"maxItems":2}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-b2b-leads-finder": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/b2b-leads-finder"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 2 companies by domain.
 - [`agency-leads-london.json`](examples/presets/agency-leads-london.json): 25 London marketing agencies with a public email.
@@ -183,7 +246,7 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/b2b-leads-finder/pricing) before running at scale.
+USD per 1,000 events, checked December 24, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/b2b-leads-finder/pricing) before running at scale.
 
 | Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
